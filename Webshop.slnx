@@ -1,0 +1,11 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/Webshop.Api/Webshop.Api.csproj" />
+    <Project Path="src/Webshop.Application/Webshop.Application.csproj" />
+    <Project Path="src/Webshop.Domain/Webshop.Domain.csproj" />
+    <Project Path="src/Webshop.Infrastructure/Webshop.Infrastructure.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/Webshop.UnitTests/Webshop.UnitTests.csproj" />
+  </Folder>
+</Solution>
