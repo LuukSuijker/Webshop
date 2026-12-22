@@ -1,0 +1,14 @@
+<h1>Producten</h1>
+
+<div class="grid">
+    @for (product of products(); track product.id) {
+    <div class="card">
+        <h2>{{ product.name }}</h2>
+        <p class="category">{{ product.categoryName }}</p>
+        <p>{{ product.description }}</p>
+        <p class="price">{{ product.price | currency:'EUR' }}</p>
+    </div>
+    } @empty {
+    <p>Geen producten gevonden.</p>
+    }
+</div>
