@@ -1,0 +1,49 @@
+@if (product(); as p) {
+  <nav class="breadcrumb">
+    <a routerLink="/" class="">Home</a>
+    <span> > </span>
+    <a routerLink="/products">Producten</a>
+    <span> > </span>
+    <span class="current">{{ p.name }}</span>
+  </nav>
+
+  <article class="detail">
+    <div class="media">
+      @if (p.imageUrl) {
+        <img [src]="p.imageUrl" [alt]="p.name" />
+      } @else {
+        <div class="placeholder"></div>
+      }
+    </div>
+
+    <div class="info">
+      <span class="badge">{{ p.categoryName }}</span>
+      <h1>{{ p.name }}</h1>
+      <p class="price">{{ p.price | currency:'EUR' }}</p>
+
+      <p class="stock" [class]="'stock ' + stockStatus().level">
+        <span class="dot"></span>{{ stockStatus().label }}
+      </p>
+
+      <p class="description">{{ p.description }}</p>
+
+      <div class="buy">
+        <div class="qty">
+          <button type="button" (click)="decrease()" [disabled]="quantity() <= 1">−</button>
+          <span>{{ quantity() }}</span>
+          <button type="button" (click)="increase()" [disabled]="quantity() >= p.stock">+</button>
+        </div>
+        <button class="primary" type="button" [disabled]="p.stock === 0">
+          In winkelwagen
+        </button>
+      </div>
+    </div>
+  </article>
+
+} @else {
+  <div class="not-found">
+    <h2>Product not Found</h2>
+    <p>If you think this is a misstake, contact a administrator</p>
+    <a routerLink="/products" class="primary">Go back</a>
+  </div>
+}
