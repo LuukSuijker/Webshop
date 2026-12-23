@@ -1,0 +1,28 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "build-api",
+      "type": "process",
+      "command": "dotnet",
+      "args": ["build", "${workspaceFolder}/src/Webshop.Api/Webshop.Api.csproj"],
+      "problemMatcher": "$msCompile"
+    },
+    {
+      "label": "start-client",
+      "type": "npm",
+      "script": "start",
+      "path": "client",
+      "isBackground": true,
+      "problemMatcher": {
+        "owner": "angular",
+        "pattern": { "regexp": "^x{100}$" },
+        "background": {
+          "activeOnStart": true,
+          "beginsPattern": "Building|Changes detected",
+          "endsPattern": "Application bundle generation complete|Local:"
+        }
+      }
+    }
+  ]
+}

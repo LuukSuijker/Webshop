@@ -1,0 +1,33 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "API",
+      "type": "coreclr",
+      "request": "launch",
+      "preLaunchTask": "build-api",
+      "program": "${workspaceFolder}/src/Webshop.Api/bin/Debug/net11.0/Webshop.Api.dll",
+      "cwd": "${workspaceFolder}/src/Webshop.Api",
+      "env": {
+        "ASPNETCORE_ENVIRONMENT": "Development",
+        "ASPNETCORE_URLS": "https://localhost:7276;http://localhost:5268"
+      },
+      "console": "integratedTerminal"
+    },
+    {
+      "name": "Client",
+      "type": "chrome",
+      "request": "launch",
+      "preLaunchTask": "start-client",
+      "url": "http://localhost:4200",
+      "webRoot": "${workspaceFolder}/client"
+    }
+  ],
+  "compounds": [
+    {
+      "name": "Full stack",
+      "configurations": ["API", "Client"],
+      "stopAll": true
+    }
+  ]
+}
