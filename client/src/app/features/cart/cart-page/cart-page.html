@@ -1,0 +1,29 @@
+<h1>Winkelwagen</h1>
+
+@if (cart.cartItems().length === 0) {
+  <p>Je winkelwagen is leeg.</p>
+  <a routerLink="/products">Verder winkelen</a>
+} @else {
+  <ul class="items">
+    @for (item of cart.cartItems(); track item.product.id) {
+      <li class="item">
+        <a [routerLink]="['/products', item.product.id]">{{ item.product.name }}</a>
+
+        <div class="qty">
+          <button (click)="cart.updateQuantity(item.product.id, item.quantity - 1)">−</button>
+          <span>{{ item.quantity }}</span>
+          <button (click)="cart.updateQuantity(item.product.id, item.quantity + 1)"
+                  [disabled]="item.quantity >= item.product.stock">+</button>
+        </div>
+
+        <span>{{ item.product.price * item.quantity | currency:'EUR' }}</span>
+        <button class="remove" (click)="cart.remove(item.product.id)">Verwijderen</button>
+      </li>
+    }
+  </ul>
+
+  <div class="summary">
+    <p>Totaal: <strong>{{ cart.total() | currency:'EUR' }}</strong></p>
+    <button class="primary" disabled>Afrekenen</button>
+  </div>
+}

@@ -4,6 +4,8 @@ import { RouterLink } from '@angular/router';
 import { toObservable, toSignal } from '@angular/core/rxjs-interop';
 import { switchMap } from 'rxjs';
 import { ProductService } from '../../../core/services/product';
+import { CartService } from '../../../core/services/cart-service';
+import { Product } from '../../../models/product';
 
 @Component({
   selector: 'app-product-detail',
@@ -15,6 +17,15 @@ export class ProductDetail {
   private productService = inject(ProductService);
 
   id = input.required<string>();
+
+  private cart = inject(CartService);
+  added = signal(false);
+
+  addToCart(product: Product) {
+    this.cart.add(product, this.quantity());
+    this.added.set(true);
+    setTimeout(() => this.added.set(false), 2000);
+  }
 
   product = toSignal(
     toObservable(this.id).pipe(
