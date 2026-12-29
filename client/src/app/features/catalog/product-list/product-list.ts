@@ -1,8 +1,10 @@
-import { Component, inject } from '@angular/core';
+import { Component, inject, input } from '@angular/core';
 import { CurrencyPipe } from '@angular/common';
-import { toSignal } from '@angular/core/rxjs-interop';
-import { ProductService } from '../../../core/services/product';
 import { RouterLink } from '@angular/router';
+import { toObservable, toSignal } from '@angular/core/rxjs-interop';
+import { switchMap } from 'rxjs';
+import { ProductService } from '../../../core/services/product';
+import { CategoryService } from '../../../core/services/category-service';
 
 @Component({
   selector: 'app-product-list',
@@ -12,5 +14,16 @@ import { RouterLink } from '@angular/router';
 })
 export class ProductList {
   private productService = inject(ProductService);
-  products = toSignal(this.productService.getAll(), { initialValue: [] });
+  private categoryService = inject(CategoryService);
+
+  category = input<string>();
+
+  categories = toSignal(this.categoryService.getAll(), { initialValue: [] });
+
+  products = toSignal(
+    toObservable(this.category).pipe(
+      switchMap(c => this.productService.getAll(c ? Number(c) : undefined))
+    ),
+    { initialValue: [] }
+  );
 }

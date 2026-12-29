@@ -15,8 +15,8 @@ public class ProductsController : ControllerBase
     }
 
     [HttpGet]
-    public async Task<ActionResult<List<ProductDto>>> GetAll() =>
-        Ok(await _productService.GetAllAsync());
+    public async Task<ActionResult<List<ProductDto>>> GetAll([FromQuery] int? categoryId) =>
+        Ok(await _productService.GetAllAsync(categoryId));
 
     [HttpGet("{id:int}")]
     public async Task<ActionResult<ProductDto>> GetById(int id)

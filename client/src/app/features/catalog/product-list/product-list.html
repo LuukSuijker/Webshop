@@ -1,5 +1,16 @@
 <h1>Producten</h1>
 
+<nav class="filters">
+  <a routerLink="/products" [class.active]="!category()">Alle</a>
+  @for (c of categories(); track c.id) {
+    <a routerLink="/products"
+       [queryParams]="{ category: c.id }"
+       [class.active]="category() === c.id.toString()">
+      {{ c.name }}
+    </a>
+  }
+</nav>
+
 <div class="grid">
     @for (product of products(); track product.id) {
     <div class="card">

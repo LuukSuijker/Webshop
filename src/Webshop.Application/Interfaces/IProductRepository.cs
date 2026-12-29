@@ -4,6 +4,6 @@ namespace Webshop.Application.Interfaces;
 
 public interface IProductRepository
 {
-    Task<List<Product>> GetAllAsync();
+    Task<List<Product>> GetAllAsync(int? categoryId = null);
     Task<Product?> GetByIdAsync(int id);
 }

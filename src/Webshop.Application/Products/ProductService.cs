@@ -12,9 +12,9 @@ public class ProductService
         _repository = repository;
     }
 
-    public async Task<List<ProductDto>> GetAllAsync()
+    public async Task<List<ProductDto>> GetAllAsync(int? categoryId = null)
     {
-        var products = await _repository.GetAllAsync();
+        var products = await _repository.GetAllAsync(categoryId);
         return products.Select(ToDto).ToList();
     }
 
