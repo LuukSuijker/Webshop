@@ -5,8 +5,13 @@ import { ProductDetail } from './features/catalog/product-detail/product-detail'
 import { CartPage } from './features/cart/cart-page/cart-page';
 import { Login } from './features/auth/login/login';
 import { Register } from './features/auth/register/register';
+import { CheckoutPage } from './features/checkout/checkout-page/checkout-page';
+import { authGuard } from './core/guards/auth-guard';
+import { OrderSuccess } from './features/checkout/order-success/order-success';
 
 export const routes: Routes = [
+  { path: 'checkout', component: CheckoutPage, canActivate: [authGuard] },
+  { path: 'checkout/success/:id', component: OrderSuccess, canActivate: [authGuard] },
   { path: 'login', component: Login },
   { path: 'register', component: Register },
   { path: '', component: HomePage },

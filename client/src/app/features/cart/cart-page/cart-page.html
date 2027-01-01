@@ -24,6 +24,6 @@
 
   <div class="summary">
     <p>Totaal: <strong>{{ cart.total() | currency:'EUR' }}</strong></p>
-    <button class="primary" disabled>Afrekenen</button>
+    <a routerLink="/checkout" class="primary">Afrekenen</a>
   </div>
 }

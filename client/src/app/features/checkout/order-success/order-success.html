@@ -1,0 +1,23 @@
+<div style="max-width: 600px; margin: 2rem auto; padding: 1rem;">
+  @if (order(); as o) {
+    <h1>Bedankt voor je bestelling!</h1>
+    <p>Bestelnummer <strong>#{{ o.id }}</strong>, geplaatst op {{ o.createdAt | date:'d-M-yyyy HH:mm' }}.</p>
+
+    <h2>Besteld</h2>
+    @for (line of o.lines; track line.productId) {
+      <p>{{ line.quantity }} × {{ line.productName }}: {{ line.unitPrice * line.quantity | currency:'EUR' }}</p>
+    }
+    <p><strong>Totaal: {{ o.total | currency:'EUR' }}</strong></p>
+
+    <h2>Bezorgadres</h2>
+    <p>
+      {{ o.shippingAddress.fullName }}<br />
+      {{ o.shippingAddress.street }} {{ o.shippingAddress.houseNumber }}<br />
+      {{ o.shippingAddress.postalCode }} {{ o.shippingAddress.city }}
+    </p>
+
+    <a routerLink="/products">Verder winkelen</a>
+  } @else {
+    <p>Laden...</p>
+  }
+</div>
