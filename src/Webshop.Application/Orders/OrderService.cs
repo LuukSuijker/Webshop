@@ -80,7 +80,7 @@ public class OrderService
 
     private static OrderDto ToDto(Order o) => new(
         o.Id,
-        o.CreatedAt,
+        DateTime.SpecifyKind(o.CreatedAt, DateTimeKind.Utc),
         o.Status.ToString(),
         o.Total,
         new AddressDto(o.ShippingAddress.FullName, o.ShippingAddress.Street, o.ShippingAddress.HouseNumber, o.ShippingAddress.PostalCode, o.ShippingAddress.City), o.Lines.Select(l => new OrderLineDto(l.ProductId, l.ProductName, l.UnitPrice, l.Quantity)).ToList());
