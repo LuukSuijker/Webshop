@@ -29,4 +29,7 @@ public class ProductRepository : IProductRepository
            .AsNoTracking()
            .Include(p => p.Category)
            .FirstOrDefaultAsync(p => p.Id == id);
+    
+    public Task<List<Product>> GetByIdsForUpdateAsync(IEnumerable<int> ids) =>
+    _db.Products.Where(p => ids.Contains(p.Id)).ToListAsync();
 }

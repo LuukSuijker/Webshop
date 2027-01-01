@@ -16,7 +16,7 @@ partial class WebshopDbContextModelSnapshot : ModelSnapshot
     // If you encounter a merge conflict in the line below, it means you need to
     // discard one of the migration branches and recreate its migrations on top of
     // the other branch. See https://aka.ms/efcore-docs-migrations-conflicts for more info.
-    public override string LastMigrationId => "20261229095455_AddIdentity";
+    public override string LastMigrationId => "20270101135736_AddOrders";
 
     protected override void BuildModel(ModelBuilder modelBuilder)
     {
@@ -188,6 +188,71 @@ partial class WebshopDbContextModelSnapshot : ModelSnapshot
                         Id = 2,
                         Name = "Accessoires"
                     });
+            });
+
+        modelBuilder.Entity("Webshop.Domain.Entities.Order", b =>
+            {
+                var id = b.Property<int>("Id")
+                    .ValueGeneratedOnAdd()
+                    .HasColumnType("int");
+
+                SqlServerPropertyBuilderExtensions.UseIdentityColumn(id);
+
+                b.Property<DateTime>("CreatedAt")
+                    .HasColumnType("datetime2");
+
+                b.Property<string>("Status")
+                    .IsRequired()
+                    .HasMaxLength(20)
+                    .HasColumnType("nvarchar(20)");
+
+                b.Property<decimal>("Total")
+                    .HasPrecision(18, 2)
+                    .HasColumnType("decimal(18,2)");
+
+                b.Property<string>("UserId")
+                    .IsRequired()
+                    .HasMaxLength(450)
+                    .HasColumnType("nvarchar(450)");
+
+                b.HasKey("Id");
+
+                b.HasIndex("UserId");
+
+                b.ToTable("Orders");
+            });
+
+        modelBuilder.Entity("Webshop.Domain.Entities.OrderLine", b =>
+            {
+                var id = b.Property<int>("Id")
+                    .ValueGeneratedOnAdd()
+                    .HasColumnType("int");
+
+                SqlServerPropertyBuilderExtensions.UseIdentityColumn(id);
+
+                b.Property<int>("OrderId")
+                    .HasColumnType("int");
+
+                b.Property<int>("ProductId")
+                    .HasColumnType("int");
+
+                b.Property<string>("ProductName")
+                    .IsRequired()
+                    .HasMaxLength(200)
+                    .HasColumnType("nvarchar(200)");
+
+                b.Property<int>("Quantity")
+                    .HasColumnType("int");
+
+                b.Property<decimal>("UnitPrice")
+                    .HasPrecision(18, 2)
+                    .HasColumnType("decimal(18,2)");
+
+                b.HasKey("Id");
+
+                b.HasIndex("OrderId");
+
+                b.ToTable("OrderLine");
             });
 
         modelBuilder.Entity("Webshop.Domain.Entities.Product", b =>
@@ -364,6 +429,59 @@ partial class WebshopDbContextModelSnapshot : ModelSnapshot
                     .IsRequired();
             });
 
+        modelBuilder.Entity("Webshop.Domain.Entities.Order", b =>
+            {
+                b.OwnsOne("Webshop.Domain.ValueObjects.Address", "ShippingAddress", b1 =>
+                    {
+                        b1.Property<int>("OrderId")
+                            .HasColumnType("int");
+
+                        b1.Property<string>("City")
+                            .IsRequired()
+                            .HasMaxLength(100)
+                            .HasColumnType("nvarchar(100)");
+
+                        b1.Property<string>("FullName")
+                            .IsRequired()
+                            .HasMaxLength(200)
+                            .HasColumnType("nvarchar(200)");
+
+                        b1.Property<string>("HouseNumber")
+                            .IsRequired()
+                            .HasMaxLength(20)
+                            .HasColumnType("nvarchar(20)");
+
+                        b1.Property<string>("PostalCode")
+                            .IsRequired()
+                            .HasMaxLength(10)
+                            .HasColumnType("nvarchar(10)");
+
+                        b1.Property<string>("Street")
+                            .IsRequired()
+                            .HasMaxLength(200)
+                            .HasColumnType("nvarchar(200)");
+
+                        b1.HasKey("OrderId");
+
+                        b1.ToTable("Orders");
+
+                        b1.WithOwner()
+                            .HasForeignKey("OrderId");
+                    });
+
+                b.Navigation("ShippingAddress")
+                    .IsRequired();
+            });
+
+        modelBuilder.Entity("Webshop.Domain.Entities.OrderLine", b =>
+            {
+                b.HasOne("Webshop.Domain.Entities.Order", null)
+                    .WithMany("Lines")
+                    .HasForeignKey("OrderId")
+                    .OnDelete(DeleteBehavior.Cascade)
+                    .IsRequired();
+            });
+
         modelBuilder.Entity("Webshop.Domain.Entities.Product", b =>
             {
                 b.HasOne("Webshop.Domain.Entities.Category", "Category")
@@ -378,6 +496,11 @@ partial class WebshopDbContextModelSnapshot : ModelSnapshot
         modelBuilder.Entity("Webshop.Domain.Entities.Category", b =>
             {
                 b.Navigation("Products");
+            });
+
+        modelBuilder.Entity("Webshop.Domain.Entities.Order", b =>
+            {
+                b.Navigation("Lines");
             });
 #pragma warning restore 612, 618
     }
