@@ -1,0 +1,34 @@
+:host {
+  display: block;
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 1rem;
+}
+
+.order {
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  padding: 1rem;
+  margin-bottom: 0.75rem;
+}
+
+summary {
+  display: grid;
+  grid-template-columns: auto 1fr auto auto;
+  gap: 1rem;
+  align-items: center;
+  cursor: pointer;
+}
+
+.status {
+  padding: 0.2rem 0.6rem;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  background: #f3f4f6;
+}
+
+.status.Paid      { background: #dcfce7; color: #166534; }
+.status.Pending   { background: #fef3c7; color: #92400e; }
+.status.Cancelled { background: #fee2e2; color: #991b1b; }
+
+.address { color: #666; font-size: 0.9rem; }

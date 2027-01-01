@@ -1,0 +1,27 @@
+<h1>Mijn bestellingen</h1>
+
+@if (orders(); as orders) {
+  @for (order of orders; track order.id) {
+    <details class="order">
+      <summary>
+        <span>#{{ order.id }}</span>
+        <span>{{ order.createdAt | date:'d-M-yyyy' }}</span>
+        <span class="status" [class]="order.status">{{ statusLabels[order.status] }}</span>
+        <strong>{{ order.total | currency:'EUR' }}</strong>
+      </summary>
+
+      @for (line of order.lines; track line.productId) {
+        <p>{{ line.quantity }} × {{ line.productName }}: {{ line.unitPrice * line.quantity | currency:'EUR' }}</p>
+      }
+      <p class="address">
+        {{ order.shippingAddress.street }} {{ order.shippingAddress.houseNumber }},
+        {{ order.shippingAddress.postalCode }} {{ order.shippingAddress.city }}
+      </p>
+    </details>
+  } @empty {
+    <p>Je hebt nog geen bestellingen.</p>
+    <a routerLink="/products">Begin met winkelen</a>
+  }
+} @else {
+  <p>Laden...</p>
+}
