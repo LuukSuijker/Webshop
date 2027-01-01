@@ -43,4 +43,18 @@ public class OrdersController : ControllerBase
         var order = await _orderService.GetByIdForUserAsync(id, UserId);
         return order is null ? NotFound() : Ok(order);
     }
+
+    [HttpPost("{id:int}/pay")]
+    public async Task<ActionResult<OrderDto>> Pay(int id, SimulatePaymentRequest request)
+    {
+        try
+        {
+            var order = await _orderService.SimulatePaymentAsync(id, UserId, request.Success);
+            return order is null ? NotFound() : Ok(order);
+        }
+        catch (OrderException ex)
+        {
+            return BadRequest(new { message = ex.Message });
+        }
+    }
 }

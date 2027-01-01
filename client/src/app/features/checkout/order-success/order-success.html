@@ -1,6 +1,17 @@
 <div style="max-width: 600px; margin: 2rem auto; padding: 1rem;">
-  @if (order(); as o) {
-    <h1>Bedankt voor je bestelling!</h1>
+      @if (order(); as o) {
+        @switch (o.status) {
+      @case ('Paid') {
+        <h1>Bedankt voor je bestelling!</h1>
+      }
+      @case ('Cancelled') {
+        <h1>De betaling is geannuleerd</h1>
+        <p>Je bestelling is niet doorgegaan.</p>
+      }
+      @default {
+        <h1>Je bestelling wacht op betaling</h1>
+      }
+    }
     <p>Bestelnummer <strong>#{{ o.id }}</strong>, geplaatst op {{ o.createdAt | date:'d-M-yyyy HH:mm' }}.</p>
 
     <h2>Besteld</h2>

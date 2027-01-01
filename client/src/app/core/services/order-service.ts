@@ -17,4 +17,8 @@ export class OrderService {
   getById(id: number) {
     return this.http.get<Order>(`/api/orders/${id}`);
   }
+
+  pay(id: number, success: boolean) {
+    return this.http.post<Order>(`/api/orders/${id}/pay`, { success });
+  }
 }

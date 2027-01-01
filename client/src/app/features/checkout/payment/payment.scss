@@ -1,0 +1,31 @@
+.pay {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  max-width: 360px;
+  margin: 3rem auto;
+  padding: 2rem;
+  border: 1px solid #ddd;
+  border-radius: 12px;
+  text-align: center;
+}
+
+.note {
+  padding: 0.5rem;
+  background: #fef3c7;
+  border-radius: 6px;
+  font-size: 0.85rem;
+}
+
+.amount { font-size: 2rem; font-weight: bold; }
+
+button {
+  padding: 0.75rem;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.primary { border: none; background: #2563eb; color: white; }
+.secondary { border: 1px solid #ccc; background: white; }
+
+button:disabled { opacity: 0.5; }

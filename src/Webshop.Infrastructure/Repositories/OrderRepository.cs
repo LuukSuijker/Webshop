@@ -28,5 +28,8 @@ public class OrderRepository : IOrderRepository
            .Include(o => o.Lines)
            .FirstOrDefaultAsync(o => o.Id == id && o.UserId == userId);
 
+    public Task<Order?> GetByIdForUserForUpdateAsync(int id, string userId) =>
+        _db.Orders.Include(o => o.Lines).FirstOrDefaultAsync(o => o.Id == id && o.UserId == userId);
+
     public Task SaveChangesAsync() => _db.SaveChangesAsync();
 }

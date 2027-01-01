@@ -44,7 +44,7 @@ export class CheckoutPage {
     this.orderService.place(request).subscribe({
       next: order => {
         this.cart.clear();
-        this.router.navigate(['/checkout/success', order.id]);
+        this.router.navigate(['/checkout/pay', order.id]);
       },
       error: err => {
         this.error.set(err.error?.message ?? 'Bestellen is mislukt. Probeer het opnieuw.');

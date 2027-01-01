@@ -1,6 +1,7 @@
 using Webshop.Application.Interfaces;
 using Webshop.Domain.Entities;
 using Webshop.Domain.ValueObjects;
+using Webshop.Domain.Enums;
 
 namespace Webshop.Application.Orders;
 
@@ -63,6 +64,35 @@ public class OrderService
         _orders.Add(order);
         await _orders.SaveChangesAsync();
 
+        return ToDto(order);
+    }
+
+    public async Task<OrderDto?> SimulatePaymentAsync(int orderId, string userId, bool success)
+    {
+        var order = await _orders.GetByIdForUserForUpdateAsync(orderId, userId);
+        if (order is null) return null;
+
+        if (order.Status != OrderStatus.Pending)
+            throw new OrderException("Deze bestelling is al afgehandeld.");
+
+        if (success)
+        {
+            order.Status = OrderStatus.Paid;
+        }
+        else
+        {
+            order.Status = OrderStatus.Cancelled;
+
+            // Voorraad teruggeven
+            var products = await _products.GetByIdsForUpdateAsync(order.Lines.Select(l => l.ProductId));
+            foreach (var line in order.Lines)
+            {
+                var product = products.FirstOrDefault(p => p.Id == line.ProductId);
+                if (product is not null) product.Stock += line.Quantity;
+            }
+        }
+
+        await _orders.SaveChangesAsync();
         return ToDto(order);
     }
 

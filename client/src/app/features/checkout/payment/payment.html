@@ -1,0 +1,13 @@
+@if (order(); as o) {
+  <div class="pay">
+    <p class="note">Dit is een gesimuleerde betaling. Er wordt geen geld afgeschreven.</p>
+    <h1>Betalen</h1>
+    <p>Bestelling #{{ o.id }}</p>
+    <p class="amount">{{ o.total | currency:'EUR' }}</p>
+
+    <button class="primary" (click)="pay(true)" [disabled]="loading()">Betalen</button>
+    <button class="secondary" (click)="pay(false)" [disabled]="loading()">Annuleren</button>
+  </div>
+} @else {
+  <p>Laden...</p>
+}
