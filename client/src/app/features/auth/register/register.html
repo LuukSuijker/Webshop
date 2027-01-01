@@ -1,0 +1,24 @@
+<form class="auth-form" [formGroup]="form" (ngSubmit)="submit()">
+  <h1>Registreren</h1>
+
+  @for (e of errors(); track e) {
+    <p class="error">{{ e }}</p>
+  }
+
+  <label>
+    E-mailadres
+    <input type="email" formControlName="email" autocomplete="email" />
+  </label>
+
+  <label>
+    Wachtwoord
+    <input type="password" formControlName="password" autocomplete="new-password" />
+  </label>
+  <small>Minimaal 6 tekens, met een hoofdletter, kleine letter, cijfer en speciaal teken.</small>
+
+  <button type="submit" [disabled]="form.invalid || loading()">
+    {{ loading() ? 'Bezig...' : 'Account aanmaken' }}
+  </button>
+
+  <p>Al een account? <a routerLink="/login">Inloggen</a></p>
+</form>
